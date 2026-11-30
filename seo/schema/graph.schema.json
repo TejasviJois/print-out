@@ -1,0 +1,205 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://admarkdigitals.com/#organization",
+      "name": "Admark Digitals",
+      "alternateName": "AdMark Digitals",
+      "url": "https://admarkdigitals.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://print.admarkdigitals.com/#organization-logo",
+        "url": "https://print.admarkdigitals.com/assets/admark-logo.png",
+        "contentUrl": "https://print.admarkdigitals.com/assets/admark-logo.png",
+        "width": 612,
+        "height": 408,
+        "caption": "Admark Digitals"
+      },
+      "image": {
+        "@id": "https://print.admarkdigitals.com/#organization-logo"
+      },
+      "email": "connect@admarkdigitals.com",
+      "telephone": "+919686658055",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram",
+        "addressLocality": "Mysuru",
+        "addressRegion": "Karnataka",
+        "postalCode": "570009",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Mysuru" },
+        { "@type": "City", "name": "Bengaluru" },
+        { "@type": "City", "name": "Hyderabad" }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/admarkdigitals/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://print.admarkdigitals.com/#website",
+      "name": "Admark Sticker Sheet Maker",
+      "alternateName": "Sticker Sheet Printer",
+      "url": "https://print.admarkdigitals.com/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://admarkdigitals.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://print.admarkdigitals.com/#webpage",
+      "url": "https://print.admarkdigitals.com/",
+      "name": "Free Sticker Sheet Maker: Excel Address Labels | Admark Digitals",
+      "description": "Print bulk address labels & precut sticker sheets from Excel or CSV. Free browser-only PDF and print tool — no login, nothing uploaded. By Admark Digitals.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://print.admarkdigitals.com/#website"
+      },
+      "about": {
+        "@id": "https://print.admarkdigitals.com/#software"
+      },
+      "mainEntity": {
+        "@id": "https://print.admarkdigitals.com/#software"
+      },
+      "publisher": {
+        "@id": "https://admarkdigitals.com/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "@id": "https://print.admarkdigitals.com/#primaryimage",
+        "url": "https://print.admarkdigitals.com/assets/og-image.png",
+        "contentUrl": "https://print.admarkdigitals.com/assets/og-image.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "Admark Sticker Sheet Maker — Free Excel and CSV bulk address label printing tool by Admark Digitals"
+      },
+      "breadcrumb": {
+        "@id": "https://print.admarkdigitals.com/#breadcrumb"
+      }
+    },
+    {
+      "@type": ["WebApplication", "SoftwareApplication"],
+      "@id": "https://print.admarkdigitals.com/#software",
+      "name": "Admark Sticker Sheet Maker",
+      "alternateName": [
+        "Free Sticker Sheet Maker",
+        "Sticker Sheet Printer"
+      ],
+      "url": "https://print.admarkdigitals.com/",
+      "description": "Free browser-only bulk sticker sheet maker and address label printer by Admark Digitals. Import Excel (.xlsx, .xls) or CSV contact lists, pick precut A4 or custom centimeter sheet sizes, add a company logo, customize typography, and print at 100% scale or download multi-page PDF without sign-up or file uploads.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Label and Sticker Printing Tool",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "image": {
+        "@id": "https://print.admarkdigitals.com/#primaryimage"
+      },
+      "screenshot": {
+        "@id": "https://print.admarkdigitals.com/#primaryimage"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/OnlineOnly"
+      },
+      "author": {
+        "@id": "https://admarkdigitals.com/#organization"
+      },
+      "creator": {
+        "@id": "https://admarkdigitals.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://admarkdigitals.com/#organization"
+      },
+      "provider": {
+        "@id": "https://admarkdigitals.com/#organization"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "Admark Digitals",
+        "url": "https://admarkdigitals.com/"
+      },
+      "featureList": [
+        "Bulk Excel (.xlsx, .xls) and CSV contact import up to 5,000 rows",
+        "7 built-in precut sheet presets (21x30 cm 12-up default and A4 4-up to 24-up)",
+        "Custom sheet and sticker dimensions in centimeters",
+        "Auto-fit calculator to fit contacts into a fixed page budget",
+        "Company logo upload rendered top-right (3.4 x 1.2 cm) on every sticker",
+        "Built-in font formatting plus custom font upload (.ttf, .otf, .woff, .woff2)",
+        "Automatic font-size fitting for imported contacts (14 pt down to 8 pt)",
+        "Multi-sheet true 100% scale browser printing and direct PDF export",
+        "100% browser-local processing with zero file uploads and no login required"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://print.admarkdigitals.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Admark Digitals",
+          "item": "https://admarkdigitals.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sticker Sheet Maker",
+          "item": "https://print.admarkdigitals.com/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://print.admarkdigitals.com/#howto",
+      "name": "How to print address stickers from Excel or CSV",
+      "description": "Turn an Excel or CSV contact list into true-scale printable sticker sheets in your browser using Admark Sticker Sheet Maker.",
+      "inLanguage": "en",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Admark Sticker Sheet Maker"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Choose a size",
+          "text": "Open Sizes, pick a saved sheet/sticker size, or add a custom one. Built-in sizes stay fixed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Import contacts",
+          "text": "Download Export format for the CSV columns, then Import CSV or Excel with Name, Address, and Phone. Multiple sheets are created automatically."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Optional logo",
+          "text": "Open Data, enable logo, and upload an image. It sits top-right on every sticker (3.4 x 1.2 cm)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Edit any sticker",
+          "text": "Click any cell to edit text directly. Adjust font, size, and alignment in the bar above."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Print at 100% scale",
+          "text": "Click Print sheet. Disable \"fit to page\" and match your sheet size in the print dialog."
+        }
+      ]
+    }
+  ]
+}

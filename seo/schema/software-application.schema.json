@@ -1,0 +1,57 @@
+{
+  "@type": ["WebApplication", "SoftwareApplication"],
+  "@id": "https://print.admarkdigitals.com/#software",
+  "name": "Admark Sticker Sheet Maker",
+  "alternateName": [
+    "Free Sticker Sheet Maker",
+    "Sticker Sheet Printer"
+  ],
+  "url": "https://print.admarkdigitals.com/",
+  "description": "Free browser-only bulk sticker sheet maker and address label printer by Admark Digitals. Import Excel (.xlsx, .xls) or CSV contact lists, pick precut A4 or custom centimeter sheet sizes, add a company logo, customize typography, and print at 100% scale or download multi-page PDF without sign-up or file uploads.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Label and Sticker Printing Tool",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "image": {
+    "@id": "https://print.admarkdigitals.com/#primaryimage"
+  },
+  "screenshot": {
+    "@id": "https://print.admarkdigitals.com/#primaryimage"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR",
+    "availability": "https://schema.org/OnlineOnly"
+  },
+  "author": {
+    "@id": "https://admarkdigitals.com/#organization"
+  },
+  "creator": {
+    "@id": "https://admarkdigitals.com/#organization"
+  },
+  "publisher": {
+    "@id": "https://admarkdigitals.com/#organization"
+  },
+  "provider": {
+    "@id": "https://admarkdigitals.com/#organization"
+  },
+  "brand": {
+    "@type": "Brand",
+    "name": "Admark Digitals",
+    "url": "https://admarkdigitals.com/"
+  },
+  "featureList": [
+    "Bulk Excel (.xlsx, .xls) and CSV contact import up to 5,000 rows",
+    "7 built-in precut sheet presets (21x30 cm 12-up default and A4 4-up to 24-up)",
+    "Custom sheet and sticker dimensions in centimeters",
+    "Auto-fit calculator to fit contacts into a fixed page budget",
+    "Company logo upload rendered top-right (3.4 x 1.2 cm) on every sticker",
+    "Built-in font formatting plus custom font upload (.ttf, .otf, .woff, .woff2)",
+    "Automatic font-size fitting for imported contacts (14 pt down to 8 pt)",
+    "Multi-sheet true 100% scale browser printing and direct PDF export",
+    "100% browser-local processing with zero file uploads and no login required"
+  ]
+}

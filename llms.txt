@@ -1,0 +1,37 @@
+# Admark Sticker Sheet Maker
+
+> Free browser-only web application by Admark Digitals for turning Excel (.xlsx, .xls) or CSV contact lists into true-scale printable address labels and multi-page precut sticker sheets (direct 100%-scale print or PDF download) with zero login and zero server uploads.
+
+## Parent Organization
+
+- **Name:** Admark Digitals (also styled AdMark Digitals)
+- **Official Website:** https://admarkdigitals.com/
+- **Organization Entity ID:** https://admarkdigitals.com/#organization
+- **Headquarters:** Saraswathipuram, Mysuru, Karnataka, India (operational presence across Mysore, Bengaluru, and Hyderabad)
+- **Privacy & Contact Email:** connect@admarkdigitals.com
+- **Instagram:** https://www.instagram.com/admarkdigitals/
+
+## Product Identity
+
+- **Product Name:** Admark Sticker Sheet Maker (also known as Sticker Sheet Printer / Free Sticker Sheet Maker)
+- **Official URL:** https://print.admarkdigitals.com/
+- **Product Category:** BusinessApplication — Label & Sticker Printing Utility (Web Application)
+- **Pricing:** Free (INR 0, no login, no subscription, no software installation)
+- **Privacy Architecture:** 100% browser-local execution; uploaded Excel/CSV files, contact lists, and company logos are processed solely on the user's device and never uploaded to any server.
+
+## Core Capabilities
+
+- Bulk Excel (`.xlsx`, `.xls`) and CSV import (up to 5,000 rows, max 8 MB) with automatic multi-sheet pagination
+- 7 built-in precut sheet presets (default `21 × 30 cm` 12-up `10 × 4.5 cm` shipping/address layout, plus A4 `21 × 29.7 cm` presets: 14-up, 21-up, 8-up, 4-up, 10-up, and 24-up)
+- Custom sheet (`1–100 cm`) and sticker (`0.5–100 cm`) dimensions, plus an auto-fit page-budget calculator
+- Optional company logo overlay (`3.4 × 1.2 cm`, top-right on every sticker)
+- Typography controls (7 built-in fonts + custom `.ttf`/`.otf`/`.woff`/`.woff2` font upload, 6–72 pt, Bold, Italic, horizontal & vertical alignment, auto font-size fitting for imported contacts, 40-step Undo/Redo)
+- Direct multi-sheet browser printing at 100% scale and client-side multi-page PDF download (`sticker-sheets.pdf`)
+
+## Public Pages & Discovery Resources
+
+- [Admark Sticker Sheet Maker (Web App)](https://print.admarkdigitals.com/): Main browser-based sticker sheet and bulk address label printing tool
+- [Full Machine-Readable Documentation](https://print.admarkdigitals.com/llms-full.txt): Detailed specifications, presets, import rules, and technical architecture
+- [XML Sitemap](https://print.admarkdigitals.com/sitemap.xml): Canonical indexable URLs
+- [Admark Digitals Official Website](https://admarkdigitals.com/): Parent company offering business websites, WhatsApp automations, custom software, SaaS/ERP systems, and AI/ML solutions
+- [Admark Digitals LLMs Context](https://admarkdigitals.com/llms.txt): Parent company AI context document

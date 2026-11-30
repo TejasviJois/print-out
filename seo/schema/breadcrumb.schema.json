@@ -1,0 +1,18 @@
+{
+  "@type": "BreadcrumbList",
+  "@id": "https://print.admarkdigitals.com/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Admark Digitals",
+      "item": "https://admarkdigitals.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Sticker Sheet Maker",
+      "item": "https://print.admarkdigitals.com/"
+    }
+  ]
+}

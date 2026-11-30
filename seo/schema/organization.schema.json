@@ -1,0 +1,37 @@
+{
+  "@type": "Organization",
+  "@id": "https://admarkdigitals.com/#organization",
+  "name": "Admark Digitals",
+  "alternateName": "AdMark Digitals",
+  "url": "https://admarkdigitals.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "@id": "https://print.admarkdigitals.com/#organization-logo",
+    "url": "https://print.admarkdigitals.com/assets/admark-logo.png",
+    "contentUrl": "https://print.admarkdigitals.com/assets/admark-logo.png",
+    "width": 612,
+    "height": 408,
+    "caption": "Admark Digitals"
+  },
+  "image": {
+    "@id": "https://print.admarkdigitals.com/#organization-logo"
+  },
+  "email": "connect@admarkdigitals.com",
+  "telephone": "+919686658055",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram",
+    "addressLocality": "Mysuru",
+    "addressRegion": "Karnataka",
+    "postalCode": "570009",
+    "addressCountry": "IN"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Mysuru" },
+    { "@type": "City", "name": "Bengaluru" },
+    { "@type": "City", "name": "Hyderabad" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/admarkdigitals/"
+  ]
+}

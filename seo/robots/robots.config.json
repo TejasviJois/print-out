@@ -1,0 +1,26 @@
+{
+  "outputFile": "robots.txt",
+  "sitemap": "https://print.admarkdigitals.com/sitemap.xml",
+  "policy": {
+    "default": {
+      "allow": ["/", "/assets/", "/vendor/", "/styles.css", "/app.js", "/llms.txt", "/llms-full.txt"],
+      "disallow": ["/seo/"]
+    },
+    "searchEngines": {
+      "agents": ["Googlebot", "Bingbot", "GoogleOther", "Applebot", "DuckDuckBot"],
+      "access": "allow-public",
+      "rationale": "Full crawl access to public HTML, CSS, JS, and images for accurate rendering and search indexing."
+    },
+    "aiSearchAndRetrieval": {
+      "agents": ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Claude-User"],
+      "access": "allow-public",
+      "rationale": "Explicitly allowed so answer engines and user-triggered AI browsing can discover, cite, and attribute Admark Sticker Sheet Maker and Admark Digitals accurately."
+    },
+    "aiTraining": {
+      "agents": ["GPTBot", "ClaudeBot", "Google-Extended", "CCBot"],
+      "access": "allow-public-configurable",
+      "rationale": "Aligned with parent domain admarkdigitals.com (User-agent: * Allow: /) to maximize brand/entity discovery in generative models; can be switched to Disallow independently if Admark Digitals adopts a training opt-out policy."
+    }
+  },
+  "deindexingNote": "Disallowing /seo/ in robots.txt prevents crawling, while X-Robots-Tag: noindex, nofollow in vercel.json prevents indexing."
+}

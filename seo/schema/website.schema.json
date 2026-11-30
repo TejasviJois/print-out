@@ -1,0 +1,11 @@
+{
+  "@type": "WebSite",
+  "@id": "https://print.admarkdigitals.com/#website",
+  "name": "Admark Sticker Sheet Maker",
+  "alternateName": "Sticker Sheet Printer",
+  "url": "https://print.admarkdigitals.com/",
+  "inLanguage": "en",
+  "publisher": {
+    "@id": "https://admarkdigitals.com/#organization"
+  }
+}

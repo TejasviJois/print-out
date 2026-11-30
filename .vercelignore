@@ -1,0 +1,3 @@
+# Exclude internal SEO audit reports, configs, and repository docs from production deployment
+seo/
+README.md

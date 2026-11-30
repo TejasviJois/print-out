@@ -1,0 +1,45 @@
+{
+  "@type": "HowTo",
+  "@id": "https://print.admarkdigitals.com/#howto",
+  "name": "How to print address stickers from Excel or CSV",
+  "description": "Turn an Excel or CSV contact list into true-scale printable sticker sheets in your browser using Admark Sticker Sheet Maker.",
+  "inLanguage": "en",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Admark Sticker Sheet Maker"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Choose a size",
+      "text": "Open Sizes, pick a saved sheet/sticker size, or add a custom one. Built-in sizes stay fixed."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Import contacts",
+      "text": "Download Export format for the CSV columns, then Import CSV or Excel with Name, Address, and Phone. Multiple sheets are created automatically."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Optional logo",
+      "text": "Open Data, enable logo, and upload an image. It sits top-right on every sticker (3.4 x 1.2 cm)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Edit any sticker",
+      "text": "Click any cell to edit text directly. Adjust font, size, and alignment in the bar above."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Print at 100% scale",
+      "text": "Click Print sheet. Disable \"fit to page\" and match your sheet size in the print dialog."
+    }
+  ]
+}

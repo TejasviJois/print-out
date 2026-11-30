@@ -1,0 +1,117 @@
+# Admark Sticker Sheet Maker — Full Public Documentation
+
+**Product Name:** Admark Sticker Sheet Maker (also known as Sticker Sheet Printer / Free Sticker Sheet Maker)  
+**Official Product URL:** https://print.admarkdigitals.com/  
+**Parent Company:** Admark Digitals (`https://admarkdigitals.com/`, Entity `@id`: `https://admarkdigitals.com/#organization`)  
+**Product Category:** BusinessApplication — Browser-Based Bulk Address Label & Precut Sticker Sheet Printing Utility  
+**Pricing:** Free (INR 0, personal and commercial label printing, no registration, no software installation)  
+
+---
+
+## 1. Product Overview
+
+Admark Sticker Sheet Maker is a free, browser-only web application built by Admark Digitals to convert Excel (`.xlsx`, `.xls`) or CSV contact lists into true-scale printable sticker sheets and multi-page PDFs without Microsoft Word mail merge, Avery desktop software, logins, or file uploads.
+
+Users can either import a spreadsheet containing hundreds or thousands of contacts or click directly into any sticker cell on the live drafting canvas to type and edit labels manually. Every file, contact record, and company logo is processed locally in the user's browser; no spreadsheet or sticker text is ever sent to Admark Digitals or any third-party server.
+
+---
+
+## 2. Verified Features & Functionality
+
+### 2.1 Bulk Excel & CSV Import
+- **Supported Formats:** `.csv`, `.xlsx`, `.xls` (client-side parsing via bundled SheetJS / `vendor/xlsx.full.min.js`)
+- **Limits:** Up to 8 MB file size and up to 5,000 contact rows per import
+- **Recognized Column Headers (case-insensitive):**
+  - Name aliases: `Name`, `Customer Name`, `Full Name`, `Contact Name`, `Client Name`
+  - Address aliases: `Address`, `Addr`, `Full Address`, `Location`
+  - Phone aliases: `Phone`, `Mobile`, `Phone Number`, `PhoneNumber`, `Contact`, `Contact Number`, `Mobile Number`
+- **Multi-Sheet Pagination:** Automatically splits imported contacts across as many sheets as required, with Previous/Next sheet preview navigation and total contact count display
+- **Auto Font-Size Fitting:** Imported stickers automatically scale down from 14 pt toward 8 pt when needed so long addresses fit inside the sticker cell without clipping
+- **Sample CSV Template:** Built-in `sticker-import-format.csv` template export with `Name,Address,Phone` headers
+
+### 2.2 Built-In Precut Sheet Presets (Fixed)
+
+All layouts use exact physical centimeter dimensions (`0.9 cm` top margin, `0.4 cm` minimum left/right margin with centered grid, `0.2 cm` horizontal gap, `0.3 cm` vertical gap):
+
+| Preset ID | Label | Sheet Size (cm) | Sticker Size (cm) | Stickers / Sheet |
+|---|---|---|---|---|
+| `default` | 12-up · Shipping / Address (Default) | 21 × 30 | 10 × 4.5 | 12 (2×6) |
+| `a4-14` | 14-up · Standard Address (A4) | 21 × 29.7 | 9.9 × 3.8 | 14 (2×7) |
+| `a4-21` | 21-up · Compact Address (A4) | 21 × 29.7 | 6.35 × 3.81 | 21 (3×7) |
+| `a4-8` | 8-up · Large Parcel Label (A4) | 21 × 29.7 | 9.9 × 6.8 | 8 (2×4) |
+| `a4-4` | 4-up · Big Carton / Courier (A4) | 21 × 29.7 | 10 × 14 | 4 (2×2) |
+| `a4-10` | 10-up · Event Name Tags (A4) | 21 × 29.7 | 9.9 × 5.5 | 10 (2×5) |
+| `a4-24` | 24-up · Office Files & Folders (A4) | 21 × 29.7 | 6.4 × 3.39 | 24 (3×8) |
+
+### 2.3 Custom Dimensions & Auto-Fit Calculator
+- **Custom Sizes:** Save up to 8 custom sheet/sticker presets in centimeters (`sheet: 1–100 cm`, `sticker: 0.5–100 cm`, up to 120 stickers per sheet).
+- **Auto-Fit to Page Budget:** Given a target number of contacts (1–5,000) and maximum number of sheets (1–500), calculates the optimal column/row grid and centimeter sticker dimensions on the active sheet size.
+
+### 2.4 Company Logo Overlay
+- **Supported Formats:** PNG, JPEG, WebP, GIF
+- **Placement:** Top-right of every sticker cell at `3.4 × 1.2 cm` (compressed locally to `408 × 144 px` and stored only in local browser storage)
+- **Output Support:** Rendered cleanly in live preview, direct browser print, and exported PDF sheets
+
+### 2.5 Typography, Alignment & Editing
+- **Built-In Fonts:** Outfit, DM Sans, Libre Baskerville, Source Serif 4, Georgia, Courier, System UI
+- **Custom Font Upload:** Local upload of `.ttf`, `.otf`, `.woff`, or `.woff2` files (up to 6 MB) via browser `FontFace` API
+- **Controls:** Font size (6–72 pt), Bold, Italic, horizontal alignment (left, center, right), vertical alignment (top, middle, bottom)
+- **Direct Cell Editing:** Click any sticker cell to edit plain text directly (max 500 characters per sticker)
+- **Undo / Redo:** 40-step history stack with keyboard shortcuts (`Ctrl/⌘Z`, `Ctrl/⌘⇧Z`, `Ctrl/⌘Y`)
+
+### 2.6 Output: True-Scale Printing & Multi-Page PDF Export
+- **Direct Browser Print:** Dynamically injects CSS `@page` rules matching the active sheet dimensions in centimeters and constructs a multi-sheet print bundle for all pages. Users print at **100% scale** with **"fit to page" disabled**.
+- **PDF Export:** Generates and downloads `sticker-sheets.pdf` directly in the browser via bundled `jsPDF` (`vendor/jspdf.umd.min.js`) using exact centimeter coordinates across all pages.
+
+---
+
+## 3. Primary Use Cases
+
+1. **Factory Shipping & Dispatch:** Convert dispatch spreadsheets into client shipping address labels in minutes.
+2. **Small Business & E-Commerce Orders:** Import 300+ customer deliveries at once and print without Microsoft Word mail merge.
+3. **Office File & Folder Labelling:** Label client folders, binders, and drawers from contact lists using 24-up A4 sheets.
+4. **Events, Conferences & Workshops:** Print attendee name tag stickers from registration spreadsheets using 10-up A4 sheets.
+
+---
+
+## 4. How It Works (5 Steps)
+
+1. **Choose a size:** Open Sizes, pick a saved sheet/sticker size, or add a custom size in centimeters.
+2. **Import contacts:** Optionally download the CSV template (`Name,Address,Phone`), then import a CSV or Excel file. Multiple sheets are created automatically.
+3. **Optional logo:** Open Logo, enable logo display, and upload a company logo image (`3.4 × 1.2 cm` top-right on every sticker).
+4. **Edit any sticker:** Click any cell to edit text directly, and adjust font, size, Bold/Italic, and alignment in the toolbar.
+5. **Print at 100% scale (or download PDF):** Click **Print** (disable "fit to page" and set scale to 100%) or click **PDF** to download `sticker-sheets.pdf`.
+
+---
+
+## 5. Privacy, Security & Technical Architecture
+
+- **Stack:** Pure static HTML5, CSS3, and Vanilla JavaScript deployed on Vercel (`cleanUrls: true`)
+- **Zero Server Storage:** All parsing, layout calculation, logo compression, and PDF generation run 100% locally in the browser
+- **Local Persistence:** Settings, recent text, and optional logo persist only in browser `localStorage` on the user's device and can be cleared at any time
+- **DPDP Act, 2023 Compliance:** Includes an explicit cookie/analytics consent banner (`Decline` / `Accept`), in-app Privacy Policy & Terms of Use modal, and grievance contact (`connect@admarkdigitals.com`)
+- **Security Headers:** Strict Content-Security-Policy, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`
+
+---
+
+## 6. Public Routes
+
+- `https://print.admarkdigitals.com/` — Main Sticker Sheet Maker web application (canonical route)
+- `https://print.admarkdigitals.com/llms.txt` — Concise AI/LLM overview
+- `https://print.admarkdigitals.com/llms-full.txt` — Full AI/LLM documentation (this document)
+- `https://print.admarkdigitals.com/sitemap.xml` — XML sitemap
+- `https://print.admarkdigitals.com/robots.txt` — Crawler directives
+
+---
+
+## 7. Parent Company: Admark Digitals
+
+- **Organization Name:** Admark Digitals (also styled AdMark Digitals)
+- **Official Website:** https://admarkdigitals.com/
+- **Headquarters:** Prashanth Plaza, 5th Cross, 4th Main, Saraswathipuram, Mysuru 570009, Karnataka, India
+- **Operational Presence:** Mysore (Mysuru), Bengaluru (Bangalore), Hyderabad
+- **Core Services:** Business Websites, WhatsApp Automations & Chat Agents, Custom CRMs & Tools, Custom Software Development, SaaS & ERP Systems, App Development, AI/ML Solutions
+- **Privacy & Product Contact:** connect@admarkdigitals.com
+- **Phone:** +91 96866 58055
+- **Instagram:** https://www.instagram.com/admarkdigitals/
+- **Parent LLMs Context:** https://admarkdigitals.com/llms.txt and https://admarkdigitals.com/llms-full.txt

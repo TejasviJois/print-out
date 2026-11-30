@@ -1,0 +1,56 @@
+# robots.txt for Admark Sticker Sheet Maker (https://print.admarkdigitals.com/)
+# Parent Organization: Admark Digitals (https://admarkdigitals.com/)
+
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+Disallow: /seo/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /seo/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /seo/
+
+# AI Search & User-Triggered Retrieval Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /seo/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /seo/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /seo/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /seo/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /seo/
+
+# AI Training Crawlers (aligned with parent domain policy; configurable separately)
+User-agent: GPTBot
+Allow: /
+Disallow: /seo/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /seo/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /seo/
+
+# Default Policy
+User-agent: *
+Allow: /
+Disallow: /seo/
+
+Sitemap: https://print.admarkdigitals.com/sitemap.xml

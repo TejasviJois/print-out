@@ -1,0 +1,20 @@
+{
+  "name": "Admark Sticker Sheet Maker",
+  "short_name": "Sticker Sheet",
+  "description": "Free browser-only bulk sticker sheet maker and address label printer from Excel or CSV by Admark Digitals.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c0e12",
+  "theme_color": "#0c0e12",
+  "lang": "en",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/assets/admark-logo.png",
+      "sizes": "612x408",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

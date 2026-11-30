@@ -1,0 +1,22 @@
+{
+  "origin": "https://print.admarkdigitals.com",
+  "outputFile": "sitemap.xml",
+  "include": [
+    {
+      "loc": "https://print.admarkdigitals.com/",
+      "lastmod": "2026-11-30"
+    }
+  ],
+  "exclude": [
+    "/index.html",
+    "/google8de393d0e5f0ec53.html",
+    "/seo/*",
+    "/vendor/*",
+    "/README.md"
+  ],
+  "notes": [
+    "Only genuine canonical, publicly indexable HTML routes are included.",
+    "Google verification HTML files remain crawlable for verification but are intentionally excluded from sitemap.xml.",
+    "lastmod reflects actual repository update date and must not be artificially bumped without real changes."
+  ]
+}

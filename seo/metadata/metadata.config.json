@@ -1,0 +1,60 @@
+{
+  "site": {
+    "productName": "Admark Sticker Sheet Maker",
+    "alternateNames": [
+      "Free Sticker Sheet Maker",
+      "Sticker Sheet Printer"
+    ],
+    "canonicalOrigin": "https://print.admarkdigitals.com",
+    "trailingSlashPolicy": "root-slash",
+    "parentCompany": {
+      "name": "Admark Digitals",
+      "alternateName": "AdMark Digitals",
+      "url": "https://admarkdigitals.com/",
+      "organizationId": "https://admarkdigitals.com/#organization",
+      "email": "connect@admarkdigitals.com",
+      "telephone": "+919686658055",
+      "instagram": "https://www.instagram.com/admarkdigitals/"
+    },
+    "locale": "en_IN",
+    "alternateLocales": ["en_US"],
+    "themeColor": "#0c0e12",
+    "defaultOgImage": {
+      "url": "https://print.admarkdigitals.com/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "type": "image/png",
+      "alt": "Admark Sticker Sheet Maker — Free Excel and CSV bulk address label printing tool by Admark Digitals"
+    }
+  },
+  "routes": {
+    "/": {
+      "canonical": "https://print.admarkdigitals.com/",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "title": "Free Sticker Sheet Maker: Excel Address Labels | Admark Digitals",
+      "description": "Print bulk address labels & precut sticker sheets from Excel or CSV. Free browser-only PDF and print tool — no login, nothing uploaded. By Admark Digitals.",
+      "og": {
+        "type": "website",
+        "url": "https://print.admarkdigitals.com/",
+        "siteName": "Admark Digitals",
+        "locale": "en_IN",
+        "localeAlternate": "en_US",
+        "title": "Free Sticker Sheet Maker: Excel Address Labels | Admark Digitals",
+        "description": "Print bulk address labels & precut sticker sheets from Excel or CSV. Free browser-only PDF and print tool — no login, nothing uploaded. By Admark Digitals.",
+        "image": "https://print.admarkdigitals.com/assets/og-image.png",
+        "imageWidth": 1200,
+        "imageHeight": 630,
+        "imageType": "image/png",
+        "imageAlt": "Admark Sticker Sheet Maker — Free Excel and CSV bulk address label printing tool by Admark Digitals"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "url": "https://print.admarkdigitals.com/",
+        "title": "Free Sticker Sheet Maker: Excel Address Labels | Admark Digitals",
+        "description": "Print bulk address labels & precut sticker sheets from Excel or CSV. Free browser-only PDF and print tool — no login, nothing uploaded. By Admark Digitals.",
+        "image": "https://print.admarkdigitals.com/assets/og-image.png",
+        "imageAlt": "Admark Sticker Sheet Maker — Free Excel and CSV bulk address label printing tool by Admark Digitals"
+      }
+    }
+  }
+}
