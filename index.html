@@ -5,10 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none';"
     />
     <meta name="referrer" content="no-referrer" />
-    <title>Sticker Sheet Printer</title>
+    <title>Free Sticker Sheet Maker — Print Address Labels from Excel | Admark Digitals</title>
+    <meta
+      name="description"
+      content="Turn your Excel or CSV list into printable address stickers in minutes. Free bulk label printing tool — no sign-up, no software download. By Admark Digitals."
+    />
+    <link rel="canonical" href="https://print.admarkdigitals.com" />
+    <link rel="icon" type="image/png" href="assets/admark-logo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://print.admarkdigitals.com" />
+    <meta property="og:site_name" content="Admark Digitals" />
+    <meta
+      property="og:title"
+      content="Free Sticker Sheet Maker — Print Address Labels from Excel | Admark Digitals"
+    />
+    <meta
+      property="og:description"
+      content="Turn your Excel or CSV list into printable address stickers in minutes. Free bulk label printing tool — no sign-up, no software download. By Admark Digitals."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://print.admarkdigitals.com" />
+    <meta
+      name="twitter:title"
+      content="Free Sticker Sheet Maker — Print Address Labels from Excel | Admark Digitals"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn your Excel or CSV list into printable address stickers in minutes. Free bulk label printing tool — no sign-up, no software download. By Admark Digitals."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Admark Sticker Sheet Maker",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "url": "https://print.admarkdigitals.com",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Admark Digitals",
+          "url": "https://admarkdigitals.com"
+        },
+        "featureList": [
+          "Bulk Excel/CSV import",
+          "Custom sticker sizes",
+          "Logo upload",
+          "Multi-sheet print",
+          "Font formatting"
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,12 +77,41 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/jspdf.umd.min.js"></script>
   </head>
   <body>
-    <div id="guide" class="guide" role="dialog" aria-labelledby="guide-title" aria-modal="true">
+    <div id="admark-modal" class="guide no-print" role="dialog" aria-labelledby="admark-modal-title" aria-modal="true">
+      <div class="guide__panel admark-modal__panel">
+        <button type="button" id="admark-modal-close" class="admark-modal__close" aria-label="Close">✕</button>
+        <p class="guide__eyebrow">Admark Digitals</p>
+        <h2 id="admark-modal-title" class="guide__title">
+          Like this free tool? We build custom ones for businesses.
+        </h2>
+        <ul class="admark-modal__list">
+          <li><strong>Business websites</strong> that bring leads and orders</li>
+          <li><strong>WhatsApp automations</strong> for replies, follow-ups, and updates</li>
+          <li><strong>Custom tools &amp; CRMs</strong> built around how your team works</li>
+        </ul>
+        <div class="admark-modal__actions">
+          <a
+            href="https://admarkdigitals.com"
+            class="btn btn--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit Admark Digitals →
+          </a>
+        </div>
+        <button type="button" id="admark-modal-dismiss" class="admark-modal__skip">
+          Continue to free sticker tool
+        </button>
+      </div>
+    </div>
+
+    <div id="guide" class="guide is-hidden" hidden aria-hidden="true" role="dialog" aria-labelledby="guide-title" aria-modal="true">
       <div class="guide__panel">
-        <p class="guide__eyebrow">Sticker Sheet Printer</p>
-        <h1 id="guide-title" class="guide__title">How it works</h1>
+        <p class="guide__eyebrow">Admark Digitals · Sticker Sheet</p>
+        <h2 id="guide-title" class="guide__title">How it works</h2>
         <ol class="guide__steps">
           <li>
             <strong>Choose a size</strong>
@@ -34,297 +123,586 @@
           </li>
           <li>
             <strong>Optional logo</strong>
-            <span>Open Logo, upload an image, and it appears top-right on every sticker (3.4 × 1.2 cm) without covering your text.</span>
+            <span>Open Data, enable logo, and upload an image. It sits top-right on every sticker (3.4 × 1.2 cm).</span>
           </li>
           <li>
-            <strong>Click a sticker</strong>
-            <span>Select a precut cell and type your label. Adjust font and alignment in the toolbar.</span>
+            <strong>Edit any sticker</strong>
+            <span>Click any cell to edit text directly. Adjust font, size, and alignment in the bar above.</span>
           </li>
           <li>
-            <strong>Print at true size</strong>
-            <span>Use Print. Set scale to 100%, disable “fit to page”, and match your sheet size in the printer dialog.</span>
+            <strong>Print at 100% scale</strong>
+            <span>Click Print sheet. Disable "fit to page" and match your sheet size in the print dialog.</span>
           </li>
         </ol>
         <p class="guide__note">
-          Default is 21×30 cm with 10×4.5 cm stickers (12 cells). Nothing is uploaded — settings stay in this browser only.
+          Default is 21×30 cm with 10×4.5 cm stickers (12 per sheet). Nothing is uploaded.
         </p>
         <button type="button" id="guide-dismiss" class="btn btn--primary">Got it</button>
       </div>
     </div>
 
-    <header class="toolbar no-print" role="banner">
-      <div class="toolbar__top">
-        <div class="toolbar__brand">
-          <span class="toolbar__mark">Sticker Sheet</span>
-          <div class="size-menu">
-            <button
-              type="button"
-              id="size-toggle"
-              class="btn btn--ghost size-menu__toggle"
-              aria-expanded="false"
-              aria-controls="size-panel"
-            >
-              <span class="size-menu__toggle-label">Sizes</span>
-              <span id="size-summary" class="size-menu__summary">21×30 · 10×4.5 cm</span>
-            </button>
-            <div id="size-panel" class="size-panel" hidden>
-              <p class="size-panel__title" id="size-panel-title">Sheet and sticker sizes</p>
-              <ul id="size-list" class="size-list" role="listbox" aria-labelledby="size-panel-title"></ul>
-              <div class="size-custom">
-                <p class="size-custom__label">Add custom size (cm)</p>
-                <div class="size-bar" aria-label="Custom sheet and sticker sizes">
-                  <label class="size-field">
-                    <span class="size-field__label">Sheet</span>
-                    <input id="sheet-w" class="size-field__input" type="number" min="1" max="100" step="0.1" value="21" inputmode="decimal" aria-label="Custom sheet width in centimeters" />
-                    <span class="size-field__sep" aria-hidden="true">×</span>
-                    <input id="sheet-h" class="size-field__input" type="number" min="1" max="100" step="0.1" value="30" inputmode="decimal" aria-label="Custom sheet height in centimeters" />
-                    <span class="size-field__unit">cm</span>
-                  </label>
-                  <label class="size-field">
-                    <span class="size-field__label">Sticker</span>
-                    <input id="sticker-w" class="size-field__input" type="number" min="0.5" max="100" step="0.1" value="10" inputmode="decimal" aria-label="Custom sticker width in centimeters" />
-                    <span class="size-field__sep" aria-hidden="true">×</span>
-                    <input id="sticker-h" class="size-field__input" type="number" min="0.5" max="100" step="0.1" value="4.5" inputmode="decimal" aria-label="Custom sticker height in centimeters" />
-                    <span class="size-field__unit">cm</span>
-                  </label>
-                  <button type="button" id="add-size" class="btn btn--primary size-custom__add">Save size</button>
-                </div>
-              </div>
-              <p id="layout-error" class="size-error" hidden></p>
-              <p id="layout-meta" class="toolbar__meta size-panel__meta">12 precut</p>
-            </div>
-          </div>
-        </div>
-        <button
-          type="button"
-          id="show-guide"
-          class="btn btn--icon"
-          aria-label="How it works"
-          title="How it works"
-        >
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
-            <path
-              d="M9.8 9.2a2.2 2.2 0 1 1 3.4 1.85c-.7.5-1.2.9-1.2 1.75"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-            />
-            <circle cx="12" cy="16.4" r="1" fill="currentColor" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="toolbar__main ribbon" role="toolbar" aria-label="Formatting">
-        <div class="ribbon__groups">
-          <section class="ribbon__group" aria-labelledby="ribbon-font-label">
-            <div class="ribbon__body ribbon__body--font">
-              <div class="ribbon__font-stack">
-                <select id="font-family" class="ribbon__font-select" aria-label="Font style">
-                  <option value='"Outfit", system-ui, sans-serif'>Outfit</option>
-                  <option value='"DM Sans", system-ui, sans-serif'>DM Sans</option>
-                  <option value='"Libre Baskerville", Georgia, serif'>Libre Baskerville</option>
-                  <option value='"Source Serif 4", Georgia, serif'>Source Serif</option>
-                  <option value="Georgia, 'Times New Roman', serif">Georgia</option>
-                  <option value="'Courier New', Courier, monospace">Courier</option>
-                  <option value="system-ui, -apple-system, sans-serif">System</option>
-                </select>
-                <label class="ribbon__size" title="Font size">
-                  <input
-                    id="font-size"
-                    class="ribbon__size-input"
-                    type="number"
-                    min="10"
-                    max="48"
-                    step="1"
-                    value="18"
-                    inputmode="numeric"
-                    aria-label="Font size in points"
-                  />
-                  <span aria-hidden="true">pt</span>
-                </label>
-              </div>
-              <div class="ribbon__cluster" role="group" aria-label="Font style">
-                <button
-                  type="button"
-                  id="font-bold"
-                  class="ribbon__toggle"
-                  aria-pressed="false"
-                  aria-label="Bold"
-                  title="Bold"
-                >
-                  <span class="ribbon__glyph ribbon__glyph--bold" aria-hidden="true">B</span>
-                </button>
-                <button
-                  type="button"
-                  id="font-italic"
-                  class="ribbon__toggle"
-                  aria-pressed="false"
-                  aria-label="Italic"
-                  title="Italic"
-                >
-                  <span class="ribbon__glyph ribbon__glyph--italic" aria-hidden="true">I</span>
-                </button>
-              </div>
-            </div>
-            <p id="ribbon-font-label" class="ribbon__label">Font</p>
-          </section>
-
-          <section class="ribbon__group" aria-labelledby="ribbon-align-label">
-            <div class="ribbon__body ribbon__body--align">
-              <div class="ribbon__cluster" role="group" aria-labelledby="align-h-label">
-                <span id="align-h-label" class="visually-hidden">Horizontal align</span>
-                <button type="button" class="ribbon__toggle" data-align="left" aria-pressed="false" aria-label="Align left" title="Align left">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M4 6h16M4 12h10M4 18h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-                  </svg>
-                </button>
-                <button type="button" class="ribbon__toggle is-active" data-align="center" aria-pressed="true" aria-label="Align center" title="Align center">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M4 6h16M7 12h10M5 18h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-                  </svg>
-                </button>
-                <button type="button" class="ribbon__toggle" data-align="right" aria-pressed="false" aria-label="Align right" title="Align right">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M4 6h16M10 12h10M6 18h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-                  </svg>
-                </button>
-              </div>
-              <div class="ribbon__cluster" role="group" aria-labelledby="align-v-label">
-                <span id="align-v-label" class="visually-hidden">Vertical align</span>
-                <button type="button" class="ribbon__toggle" data-valign="flex-start" aria-pressed="false" aria-label="Align top" title="Align top">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M4 5h16M8 9h8v10H8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
-                  </svg>
-                </button>
-                <button type="button" class="ribbon__toggle is-active" data-valign="center" aria-pressed="true" aria-label="Align middle" title="Align middle">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M4 12h16M8 7h8v10H8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
-                  </svg>
-                </button>
-                <button type="button" class="ribbon__toggle" data-valign="flex-end" aria-pressed="false" aria-label="Align bottom" title="Align bottom">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M4 19h16M8 5h8v10H8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <p id="ribbon-align-label" class="ribbon__label">Alignment</p>
-          </section>
-
-          <section class="ribbon__group" aria-labelledby="ribbon-history-label">
-            <div class="ribbon__body">
-              <div class="ribbon__cluster" role="group" aria-labelledby="history-label">
-                <span id="history-label" class="visually-hidden">History</span>
-                <button type="button" id="undo-btn" class="ribbon__toggle" aria-label="Undo" title="Undo (Ctrl/⌘Z)" disabled>
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      d="M3 9h9a5 5 0 1 1 0 10H8"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M7 5 3 9l4 4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-                <button type="button" id="redo-btn" class="ribbon__toggle" aria-label="Redo" title="Redo (Ctrl/⌘⇧Z)" disabled>
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path
-                      d="M21 9h-9a5 5 0 1 0 0 10h4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="m17 5 4 4-4 4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <p id="ribbon-history-label" class="ribbon__label">History</p>
-          </section>
-
-          <section class="ribbon__group ribbon__group--actions" aria-labelledby="ribbon-sheet-label">
-            <div class="ribbon__body ribbon__body--actions toolbar__actions">
-              <div class="data-menu">
-                <button
-                  type="button"
-                  id="data-toggle"
-                  class="btn btn--ghost btn--ribbon data-menu__toggle"
-                  aria-expanded="false"
-                  aria-controls="data-panel"
-                >
-                  <span class="data-menu__toggle-label">Data</span>
-                  <span id="data-summary" class="data-menu__summary">Import · Logo</span>
-                </button>
-                <div id="data-panel" class="data-panel" hidden>
-                  <p class="data-panel__title">Contacts & logo</p>
-                  <div class="data-panel__actions">
-                    <input
-                      id="import-file"
-                      type="file"
-                      accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                      hidden
-                    />
-                    <button type="button" id="import-btn" class="btn btn--primary">Import</button>
-                    <button type="button" id="export-format-btn" class="btn btn--ghost" title="Download CSV template">Export format</button>
-                    <button type="button" id="clear-all" class="btn btn--ghost">Clear all</button>
-                  </div>
-                  <div class="data-panel__divider" role="presentation"></div>
-                  <p class="data-panel__subtitle" id="logo-panel-title">Logo <span id="logo-summary">Off</span></p>
-                  <p class="data-panel__note">Optional. Same image on every sticker, top-right, 3.4 × 1.2 cm.</p>
-                  <label class="field field--check">
-                    <input id="logo-enabled" type="checkbox" />
-                    <span>Show logo on stickers</span>
-                  </label>
-                  <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
-                  <div class="data-panel__actions">
-                    <button type="button" id="logo-upload" class="btn btn--ghost" disabled>Upload logo</button>
-                    <button type="button" id="logo-remove" class="btn btn--ghost" hidden>Remove logo</button>
-                  </div>
-                </div>
-              </div>
-              <button type="button" id="print-btn" class="btn btn--primary btn--ribbon">Print sheet</button>
-            </div>
-            <p id="ribbon-sheet-label" class="ribbon__label">Sheet</p>
-            <div class="sheet-nav" id="sheet-nav" hidden>
-              <button type="button" id="sheet-prev" class="btn btn--ghost btn--ribbon" aria-label="Previous sheet">Prev</button>
-              <span id="sheet-page-label" class="sheet-nav__label">1 / 1</span>
-              <button type="button" id="sheet-next" class="btn btn--ghost btn--ribbon" aria-label="Next sheet">Next</button>
-            </div>
-          </section>
+    <!-- Top Navigation Bar -->
+    <header class="site-header no-print" role="banner">
+      <div class="site-header__inner">
+        <a href="#hero" class="site-header__brand">
+          <img
+            src="assets/admark-logo.png"
+            alt="Admark Digitals"
+            class="site-header__logo"
+            width="24"
+            height="24"
+          />
+          <span class="site-header__title">
+            <span class="site-header__company">Admark Digitals</span>
+            <span class="site-header__sep" aria-hidden="true">/</span>
+            <span class="site-header__product">STICKER SHEET</span>
+          </span>
+        </a>
+        <div class="site-header__right">
+          <span class="site-header__status">Browser-only · Nothing uploaded</span>
+          <button
+            type="button"
+            id="show-guide"
+            class="btn btn--icon"
+            aria-label="How it works"
+            title="How it works"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path
+                d="M9.8 9.2a2.2 2.2 0 1 1 3.4 1.85c-.7.5-1.2.9-1.2 1.75"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+              <circle cx="12" cy="16.4" r="1" fill="currentColor" />
+            </svg>
+          </button>
         </div>
       </div>
     </header>
 
-    <main class="workspace">
-      <div class="sheet-stage">
-        <div id="sheet" class="sheet" aria-label="Sticker sheet preview">
-          <div id="sheet-grid" class="sheet__grid"></div>
+    <!-- Compact Editorial Intro Strip -->
+    <section id="hero" class="hero-strip no-print">
+      <div class="hero-strip__inner">
+        <div class="hero-strip__copy">
+          <h1 class="hero-strip__title">
+            Turn an Excel list into <span class="hero__accent">printed stickers.</span>
+          </h1>
+          <p class="hero-strip__sub">
+            Import one file and print 1,000+ labels at true size. No Word, no Avery, no login, free.
+          </p>
+        </div>
+        <ol class="hero-strip__steps" aria-label="How it works">
+          <li><span class="hero-strip__num">01</span> Import Excel / CSV</li>
+          <li class="hero-strip__arrow" aria-hidden="true">→</li>
+          <li><span class="hero-strip__num">02</span> Set size, font &amp; logo</li>
+          <li class="hero-strip__arrow" aria-hidden="true">→</li>
+          <li><span class="hero-strip__num">03</span> Print at 100% scale</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Product-First 3-Column Tool Section -->
+    <section id="tool" class="tool-section" aria-label="Sticker Sheet Maker">
+      <!-- Single-Row Sticky Toolbar -->
+      <div class="ribbon no-print" role="toolbar" aria-label="Formatting and sheet controls">
+        <div class="ribbon__inner">
+          <!-- 1. Input & Layout -->
+          <div class="ribbon__section ribbon__section--input">
+            <input
+              id="import-file"
+              type="file"
+              accept=".csv,.xlsx,.xls,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              hidden
+            />
+            <button type="button" id="quick-import-btn" class="btn btn--import btn--ribbon" title="Import Excel (.xlsx, .xls) or CSV file">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Import Excel / CSV</span>
+            </button>
+
+            <div class="size-menu">
+              <button
+                type="button"
+                id="size-toggle"
+                class="btn btn--ghost btn--ribbon size-menu__toggle"
+                aria-expanded="false"
+                aria-controls="size-panel"
+                title="Sheet and sticker dimensions"
+              >
+                <span id="size-summary" class="size-menu__summary">21×30 · 10×4.5 cm</span>
+                <svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="size-panel" class="size-panel" hidden>
+                <p class="size-panel__title" id="size-panel-title">Sheet and sticker sizes</p>
+                <ul id="size-list" class="size-list" role="listbox" aria-labelledby="size-panel-title"></ul>
+                <div class="size-custom">
+                  <p class="size-custom__label">Add custom size (cm)</p>
+                  <div class="size-bar" aria-label="Custom sheet and sticker sizes">
+                    <label class="size-field">
+                      <span class="size-field__label">Sheet</span>
+                      <input id="sheet-w" class="size-field__input" type="number" min="1" max="100" step="0.1" value="21" inputmode="decimal" aria-label="Custom sheet width in centimeters" />
+                      <span class="size-field__sep" aria-hidden="true">×</span>
+                      <input id="sheet-h" class="size-field__input" type="number" min="1" max="100" step="0.1" value="30" inputmode="decimal" aria-label="Custom sheet height in centimeters" />
+                      <span class="size-field__unit">cm</span>
+                    </label>
+                    <label class="size-field">
+                      <span class="size-field__label">Sticker</span>
+                      <input id="sticker-w" class="size-field__input" type="number" min="0.5" max="100" step="0.1" value="10" inputmode="decimal" aria-label="Custom sticker width in centimeters" />
+                      <span class="size-field__sep" aria-hidden="true">×</span>
+                      <input id="sticker-h" class="size-field__input" type="number" min="0.5" max="100" step="0.1" value="4.5" inputmode="decimal" aria-label="Custom sticker height in centimeters" />
+                      <span class="size-field__unit">cm</span>
+                    </label>
+                    <button type="button" id="add-size" class="btn btn--primary size-custom__add">Save size</button>
+                    <button type="button" id="clear-size-inputs" class="btn btn--ghost size-custom__add" title="Clear inputs to type a new custom size">Clear</button>
+                  </div>
+                </div>
+                <div class="size-custom">
+                  <p class="size-custom__label">Fit contacts into fixed pages <span id="fit-sheet-note" class="size-custom__hint"></span></p>
+                  <div class="size-bar" aria-label="Auto-fit sticker size by contact count and page budget">
+                    <label class="size-field">
+                      <span class="size-field__label">Contacts</span>
+                      <input id="fit-contacts" class="size-field__input" type="number" min="1" max="5000" step="1" value="700" inputmode="numeric" aria-label="Total number of contacts" />
+                    </label>
+                    <label class="size-field">
+                      <span class="size-field__label">Pages</span>
+                      <input id="fit-pages" class="size-field__input" type="number" min="1" max="500" step="1" value="20" inputmode="numeric" aria-label="Maximum number of sheets" />
+                    </label>
+                    <button type="button" id="fit-pages-btn" class="btn btn--ghost size-custom__add">Auto-fit</button>
+                  </div>
+                </div>
+                <p id="layout-error" class="size-error" hidden></p>
+                <p id="layout-meta" class="toolbar__meta size-panel__meta">12 precut · 2×6</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Formatting -->
+          <div class="ribbon__section ribbon__section--format">
+            <select id="font-family" class="ribbon__font-select" aria-label="Font style">
+              <option value='"Outfit", system-ui, sans-serif'>Outfit</option>
+              <option value='"DM Sans", system-ui, sans-serif'>DM Sans</option>
+              <option value='"Libre Baskerville", Georgia, serif'>Libre Baskerville</option>
+              <option value='"Source Serif 4", Georgia, serif'>Source Serif</option>
+              <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+              <option value="'Courier New', Courier, monospace">Courier</option>
+              <option value="system-ui, -apple-system, sans-serif">System</option>
+              <option value="__upload__">+ Upload custom font…</option>
+            </select>
+            <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" hidden />
+
+            <label class="ribbon__size" title="Font size">
+              <input
+                id="font-size"
+                class="ribbon__size-input"
+                type="number"
+                min="6"
+                max="72"
+                step="1"
+                value="18"
+                inputmode="numeric"
+                aria-label="Font size in points"
+              />
+              <span aria-hidden="true">pt</span>
+            </label>
+
+            <div class="ribbon__cluster" role="group" aria-label="Font style">
+              <button type="button" id="font-bold" class="ribbon__toggle" aria-pressed="false" aria-label="Bold" title="Bold">
+                <span class="ribbon__glyph ribbon__glyph--bold" aria-hidden="true">B</span>
+              </button>
+              <button type="button" id="font-italic" class="ribbon__toggle" aria-pressed="false" aria-label="Italic" title="Italic">
+                <span class="ribbon__glyph ribbon__glyph--italic" aria-hidden="true">I</span>
+              </button>
+            </div>
+
+            <div class="ribbon__cluster" role="group" aria-labelledby="align-h-label">
+              <span id="align-h-label" class="visually-hidden">Horizontal align</span>
+              <button type="button" class="ribbon__toggle" data-align="left" aria-pressed="false" aria-label="Align left" title="Align left">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16M4 12h10M4 18h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button type="button" class="ribbon__toggle is-active" data-align="center" aria-pressed="true" aria-label="Align center" title="Align center">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16M7 12h10M5 18h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button type="button" class="ribbon__toggle" data-align="right" aria-pressed="false" aria-label="Align right" title="Align right">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 6h16M10 12h10M6 18h14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="ribbon__cluster" role="group" aria-labelledby="align-v-label">
+              <span id="align-v-label" class="visually-hidden">Vertical align</span>
+              <button type="button" class="ribbon__toggle" data-valign="flex-start" aria-pressed="false" aria-label="Align top" title="Align top">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 5h16M8 9h8v10H8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="ribbon__toggle is-active" data-valign="center" aria-pressed="true" aria-label="Align middle" title="Align middle">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 12h16M8 7h8v10H8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="ribbon__toggle" data-valign="flex-end" aria-pressed="false" aria-label="Align bottom" title="Align bottom">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 19h16M8 5h8v10H8z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="ribbon__cluster" role="group" aria-labelledby="history-label">
+              <span id="history-label" class="visually-hidden">History</span>
+              <button type="button" id="undo-btn" class="ribbon__toggle" aria-label="Undo" title="Undo (Ctrl/⌘Z)" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 9h9a5 5 0 1 1 0 10H8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M7 5 3 9l4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" id="redo-btn" class="ribbon__toggle" aria-label="Redo" title="Redo (Ctrl/⌘⇧Z)" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M21 9h-9a5 5 0 1 0 0 10h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="m17 5 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="data-menu">
+              <button
+                type="button"
+                id="data-toggle"
+                class="btn btn--ghost btn--ribbon data-menu__toggle"
+                aria-expanded="false"
+                aria-controls="data-panel"
+                title="Add your company logo to every sticker"
+              >
+                <span class="data-menu__toggle-label">Logo</span>
+                <span id="data-summary" class="visually-hidden">Logo</span>
+                <svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="data-panel" class="data-panel" hidden>
+                <p class="data-panel__subtitle" id="logo-panel-title">Company logo <span id="logo-summary">Off</span></p>
+                <p class="data-panel__note">Appears top-right on every sticker (3.4 × 1.2 cm).</p>
+                <label class="field field--check">
+                  <input id="logo-enabled" type="checkbox" />
+                  <span>Show logo on stickers</span>
+                </label>
+                <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+                <div class="data-panel__actions">
+                  <button type="button" id="logo-upload" class="btn btn--primary" disabled>Upload logo</button>
+                  <button type="button" id="logo-remove" class="btn btn--ghost" hidden>Remove</button>
+                </div>
+                <button type="button" id="import-btn" hidden>Import</button>
+                <button type="button" id="export-format-btn" hidden>Sample CSV</button>
+                <button type="button" id="clear-all" hidden>Clear all</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Output -->
+          <div class="ribbon__section ribbon__section--output">
+            <button type="button" id="download-pdf-btn" class="btn btn--ghost btn--ribbon" title="Download all sheets as PDF">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v12m0 0-4-4m4 4 4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>PDF</span>
+            </button>
+            <button type="button" id="print-btn" class="btn btn--primary btn--ribbon" title="Print all sheets at 100% scale">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 9V4h12v5M6 18H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M6 14h12v6H6z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Print</span>
+            </button>
+          </div>
         </div>
       </div>
-      <div id="print-bundle" class="print-bundle" hidden></div>
-    </main>
 
-    <div id="import-progress" class="import-progress" hidden role="status" aria-live="polite">
+      <!-- 3-Column Drafting Stage -->
+      <div class="tool-layout">
+        <!-- Left Rail -->
+        <aside class="rail rail--left no-print" aria-label="Features">
+          <div class="rail__sticky">
+            <div class="rail__block">
+              <h2 class="rail__heading">Included</h2>
+              <ul class="rail__cases">
+                <li>
+                  <strong>Bulk Excel &amp; CSV import</strong>
+                  <p>Upload 1,000+ contacts at once. Multiple sheets are created automatically.</p>
+                </li>
+                <li>
+                  <strong>Custom sheet &amp; sticker size</strong>
+                  <p>Use the 21×30 cm default or save your own dimensions in centimeters.</p>
+                </li>
+                <li>
+                  <strong>Logo on every sticker</strong>
+                  <p>Upload your logo once to place it cleanly at the top-right of every label.</p>
+                </li>
+                <li>
+                  <strong>100% browser-local</strong>
+                  <p>Nothing is uploaded. Your contacts stay on your device, with no login or payment.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center Drafting Mat + Live Printable Sheet -->
+        <main class="workspace">
+          <div id="sheet-bar" class="sheet-bar no-print" hidden>
+            <span id="sheet-bar-count" class="sheet-bar__count">0 contacts</span>
+            <div class="sheet-nav" id="sheet-nav" hidden>
+              <button type="button" id="sheet-prev" class="btn btn--ghost btn--ribbon" aria-label="Previous sheet">← Prev</button>
+              <span id="sheet-page-label" class="sheet-nav__label">1 / 1</span>
+              <button type="button" id="sheet-next" class="btn btn--ghost btn--ribbon" aria-label="Next sheet">Next →</button>
+            </div>
+            <button type="button" id="clear-upload-btn" class="sheet-bar__clear" hidden title="Clear uploaded file and start over">
+              Clear upload ✕
+            </button>
+          </div>
+          <div class="sheet-stage">
+            <div id="sheet" class="sheet" aria-label="Sticker sheet preview">
+              <div id="sheet-grid" class="sheet__grid"></div>
+            </div>
+          </div>
+          <div id="print-bundle" class="print-bundle" hidden></div>
+        </main>
+
+        <!-- Right Rail -->
+        <aside class="rail rail--right no-print" aria-label="Use cases">
+          <div class="rail__sticky">
+            <div class="rail__block">
+              <h2 class="rail__heading">Who uses this</h2>
+              <ul class="rail__cases">
+                <li>
+                  <strong>Factory shipping</strong>
+                  <p>Turn dispatch sheets into client address labels in minutes.</p>
+                </li>
+                <li>
+                  <strong>Small business orders</strong>
+                  <p>Import 300+ customer deliveries once and print without Word.</p>
+                </li>
+                <li>
+                  <strong>Office file labelling</strong>
+                  <p>Label client folders, binders, and drawers from your contacts list.</p>
+                </li>
+                <li>
+                  <strong>Events &amp; name tags</strong>
+                  <p>Print attendee name stickers for conferences and workshops.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Bottom Band: Admark Digitals CTA -->
+    <section class="bottom-band no-print" aria-label="About Admark Digitals">
+      <div class="bottom-band__inner">
+        <div id="admark-cta" class="bottom-band__card bottom-band__card--brand">
+          <div class="bottom-band__brand-copy">
+            <div class="bottom-band__head">
+              <div class="admark-head">
+                <img
+                  src="assets/admark-logo.png"
+                  alt="Admark Digitals"
+                  class="admark-card__logo"
+                  width="28"
+                  height="28"
+                />
+                <p class="rail__heading">Built by Admark Digitals</p>
+              </div>
+              <span class="admark-tag">#theadmarkway</span>
+            </div>
+            <h2 class="bottom-band__title">Need a website, WhatsApp automation, or custom tool?</h2>
+            <p class="bottom-band__body">
+              We build practical digital systems for small businesses and startups across Mysore, Bangalore, and Hyderabad.
+            </p>
+            <ul class="admark-caps" aria-label="What we build">
+              <li>Business Websites</li>
+              <li>WhatsApp Automations</li>
+              <li>Custom CRMs &amp; Tools</li>
+            </ul>
+          </div>
+          <div class="bottom-band__actions">
+            <a
+              href="https://admarkdigitals.com"
+              class="btn btn--primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Admark Digitals →
+            </a>
+            <a
+              href="https://www.instagram.com/admarkdigitals/"
+              class="btn btn--ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow on Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Bottom-Right Share Widget -->
+    <div id="share-fab" class="share-fab no-print">
+      <div id="share-popover" class="share-popover" hidden role="dialog" aria-label="Share this free tool">
+        <p class="share-popover__title">Know someone who ships packages?</p>
+        <p class="share-popover__sub">Send them this free Excel-to-sticker tool.</p>
+        <div class="share-popover__actions">
+          <a
+            id="share-whatsapp-btn"
+            class="btn btn--whatsapp btn--sm"
+            href="https://wa.me/?text=Free%20tool%20by%20Admark%20Digitals%3A%20print%20labels%20from%20Excel%20in%202%20minutes.%20No%20login%2C%20No%20payment%20https%3A%2F%2Fprint.admarkdigitals.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Share on WhatsApp
+          </a>
+          <button type="button" id="copy-link-btn" class="btn btn--ghost btn--sm">Copy Link</button>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="share-fab-btn"
+        class="share-fab__btn"
+        aria-expanded="false"
+        aria-controls="share-popover"
+        aria-label="Share this free tool"
+        title="Share this free tool"
+      >
+        <svg class="share-fab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="share-fab__label">Share</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer no-print">
+      <div class="site-footer__inner">
+        <p class="site-footer__copy">© 2026 Admark Digitals · Mysore · Bangalore · Hyderabad</p>
+        <p class="site-footer__privacy">Runs entirely in your browser. Your data never leaves your device.</p>
+        <nav class="site-footer__links" aria-label="Legal and social">
+          <a
+            href="https://ig.me/m/admarkdigitals"
+            class="site-footer__link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Send feedback
+          </a>
+          <span aria-hidden="true">·</span>
+          <button type="button" id="open-privacy-btn" class="site-footer__link">Privacy Policy</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" id="open-terms-btn" class="site-footer__link">Terms of Use</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" id="open-consent-btn" class="site-footer__link">Cookie settings</button>
+          <span aria-hidden="true">·</span>
+          <a
+            class="site-footer__social"
+            href="https://www.instagram.com/admarkdigitals/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @admarkdigitals
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Privacy Policy & Terms Modal -->
+    <div id="legal-modal" class="guide is-hidden no-print" hidden aria-hidden="true" role="dialog" aria-labelledby="legal-modal-title" aria-modal="true">
+      <div class="guide__panel legal-modal__panel">
+        <button type="button" id="legal-modal-close" class="admark-modal__close" aria-label="Close">✕</button>
+        <p class="guide__eyebrow">Admark Digitals · Legal</p>
+        <h2 id="legal-modal-title" class="guide__title">Privacy Policy</h2>
+        <div id="legal-privacy-body" class="legal-modal__body">
+          <p><strong>Effective date:</strong> November 2026</p>
+          <p>
+            <strong>1. Your files never leave your device:</strong> Admark Sticker Sheet Maker processes all Excel/CSV files, contact names, addresses, phone numbers, and uploaded company logos 100% locally inside your web browser. None of your file contents are ever uploaded to Admark Digitals, Google, Meta, or any third-party server.
+          </p>
+          <p>
+            <strong>2. Local browser storage:</strong> For your convenience, your recent layout settings, sticker text, and logo are saved only in your browser's local storage (<code>localStorage</code>) on your device. You can erase all local data at any time by clicking <em>Clear upload</em> or clearing your browser's site data.
+          </p>
+          <p>
+            <strong>3. Analytics, cookies &amp; pixels (with your consent):</strong> With your consent, we use Google Tag Manager, Google Analytics (GA4), and Meta Pixel to measure page visits, traffic sources, and general tool usage so we can improve this free tool. These services may set cookies or collect device/page metadata (never your uploaded sticker data). You can decline or withdraw consent at any time using <em>Cookie settings</em> in the footer.
+          </p>
+          <p>
+            <strong>4. DPDP Act, 2023 notice:</strong> You have the right to access, correct, erase, or withdraw consent for any analytics data collected via cookies. Because Admark Digitals never receives or processes any personal data from your uploaded Excel/CSV files, you remain solely responsible for ensuring you have lawful permission to use and print any contact lists you import.
+          </p>
+          <p>
+            <strong>5. Grievance &amp; privacy contact:</strong> For any privacy questions, data requests, or grievance redressal under the Digital Personal Data Protection Act, 2023, contact Admark Digitals at <a href="mailto:connect@admarkdigitals.com" class="legal-link">connect@admarkdigitals.com</a> or via <a href="https://admarkdigitals.com" target="_blank" rel="noopener noreferrer" class="legal-link">admarkdigitals.com</a>.
+          </p>
+        </div>
+        <div id="legal-terms-body" class="legal-modal__body" hidden>
+          <p><strong>Effective date:</strong> November 2026</p>
+          <p>
+            <strong>1. Free use:</strong> Admark Sticker Sheet Maker is provided free of charge for personal and commercial label printing without registration or payment.
+          </p>
+          <p>
+            <strong>2. User responsibility:</strong> You are solely responsible for the accuracy, legality, and authorization of any contact lists, text, or logos you import and print using this tool.
+          </p>
+          <p>
+            <strong>3. Print accuracy:</strong> Physical print alignment depends on your printer drivers, paper feed, and scale settings (100% scale, no "fit to page"). Always test-print one sheet before printing in bulk.
+          </p>
+          <p>
+            <strong>4. No warranty:</strong> This tool is provided "as is" without warranties of any kind. Admark Digitals is not liable for wasted stationery, printer misalignments, or data loss in your local browser storage.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DPDP Cookie & Analytics Consent Banner -->
+    <div id="consent-banner" class="consent-banner no-print" hidden role="region" aria-label="Cookie and analytics consent">
+      <p class="consent-banner__text">
+        We use cookies &amp; analytics (Google Analytics, Meta Pixel) to improve this free tool. Your uploaded Excel/CSV files never leave your device.
+      </p>
+      <div class="consent-banner__actions">
+        <button type="button" id="consent-decline-btn" class="btn btn--ghost btn--sm">Decline</button>
+        <button type="button" id="consent-accept-btn" class="btn btn--primary btn--sm">Accept</button>
+      </div>
+    </div>
+
+    <!-- Post-Print Prompt (Floating Bottom Toast) -->
+    <div id="post-print-toast" class="post-print-toast no-print" hidden role="status" aria-live="polite">
+      <p class="post-print-toast__text">All sheets sent to print! Know someone who ships packages?</p>
+      <div class="post-print-toast__actions">
+        <a
+          id="toast-share-btn"
+          class="btn btn--primary btn--sm"
+          href="https://wa.me/?text=Free%20tool%3A%20print%20address%20labels%20from%20Excel%20in%202%20minutes.%20No%20sign-up%2C%20nothing%20uploaded.%20https%3A%2F%2Fprint.admarkdigitals.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Share this free tool
+        </a>
+        <button
+          type="button"
+          id="toast-close-btn"
+          class="post-print-toast__close"
+          aria-label="Close notification"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div id="import-progress" class="import-progress no-print" hidden role="status" aria-live="polite">
       <div class="import-progress__panel">
         <p class="import-progress__title" id="import-progress-title">Importing contacts</p>
         <div class="import-progress__track" aria-hidden="true">

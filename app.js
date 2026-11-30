@@ -14,7 +14,7 @@
   const MAX_TEXT_LEN = 500;
   const MAX_STICKERS = 120;
   const MAX_CUSTOM_SIZES = 8;
-  const MAX_STORAGE_CHARS = 48000;
+  const MAX_STORAGE_CHARS = 250000;
   const MAX_HISTORY = 40;
   const HISTORY_IDLE_MS = 450;
   const IMPORT_FONT_START = 14;
@@ -46,11 +46,65 @@
   const BUILTIN_SIZES = Object.freeze([
     Object.freeze({
       id: "default",
-      label: "Default A4-ish",
+      label: "12-up · Shipping / Address (Default)",
       sheetW: 21,
       sheetH: 30,
       stickerW: 10,
       stickerH: 4.5,
+      locked: true,
+    }),
+    Object.freeze({
+      id: "a4-14",
+      label: "14-up · Standard Address (A4)",
+      sheetW: 21,
+      sheetH: 29.7,
+      stickerW: 9.9,
+      stickerH: 3.8,
+      locked: true,
+    }),
+    Object.freeze({
+      id: "a4-21",
+      label: "21-up · Compact Address (A4)",
+      sheetW: 21,
+      sheetH: 29.7,
+      stickerW: 6.35,
+      stickerH: 3.81,
+      locked: true,
+    }),
+    Object.freeze({
+      id: "a4-8",
+      label: "8-up · Large Parcel Label (A4)",
+      sheetW: 21,
+      sheetH: 29.7,
+      stickerW: 9.9,
+      stickerH: 6.8,
+      locked: true,
+    }),
+    Object.freeze({
+      id: "a4-4",
+      label: "4-up · Big Carton / Courier (A4)",
+      sheetW: 21,
+      sheetH: 29.7,
+      stickerW: 10,
+      stickerH: 14,
+      locked: true,
+    }),
+    Object.freeze({
+      id: "a4-10",
+      label: "10-up · Event Name Tags (A4)",
+      sheetW: 21,
+      sheetH: 29.7,
+      stickerW: 9.9,
+      stickerH: 5.5,
+      locked: true,
+    }),
+    Object.freeze({
+      id: "a4-24",
+      label: "24-up · Office Files & Folders (A4)",
+      sheetW: 21,
+      sheetH: 29.7,
+      stickerW: 6.4,
+      stickerH: 3.39,
       locked: true,
     }),
   ]);
@@ -88,15 +142,23 @@
   const sheetHInput = document.getElementById("sheet-h");
   const stickerWInput = document.getElementById("sticker-w");
   const stickerHInput = document.getElementById("sticker-h");
+  const fitContactsInput = document.getElementById("fit-contacts");
+  const fitPagesInput = document.getElementById("fit-pages");
+  const fitPagesBtn = document.getElementById("fit-pages-btn");
+  const clearSizeInputsBtn = document.getElementById("clear-size-inputs");
+  const fitSheetNote = document.getElementById("fit-sheet-note");
 
   const fontFamily = document.getElementById("font-family");
+  const fontFileInput = document.getElementById("font-file");
   const fontSize = document.getElementById("font-size");
   const fontBold = document.getElementById("font-bold");
   const fontItalic = document.getElementById("font-italic");
   const alignHButtons = Array.from(document.querySelectorAll("[data-align]"));
   const alignVButtons = Array.from(document.querySelectorAll("[data-valign]"));
+  const downloadPdfBtn = document.getElementById("download-pdf-btn");
   const printBtn = document.getElementById("print-btn");
   const clearAll = document.getElementById("clear-all");
+  const clearUploadBtn = document.getElementById("clear-upload-btn");
   const undoBtn = document.getElementById("undo-btn");
   const redoBtn = document.getElementById("redo-btn");
   const dataToggle = document.getElementById("data-toggle");
@@ -109,6 +171,9 @@
   const logoUploadBtn = document.getElementById("logo-upload");
   const logoRemoveBtn = document.getElementById("logo-remove");
   const importBtn = document.getElementById("import-btn");
+  const quickImportBtn = document.getElementById("quick-import-btn");
+  const sheetBar = document.getElementById("sheet-bar");
+  const sheetBarCount = document.getElementById("sheet-bar-count");
   const exportFormatBtn = document.getElementById("export-format-btn");
   const importFileInput = document.getElementById("import-file");
   const importProgress = document.getElementById("import-progress");
@@ -121,6 +186,32 @@
   const sheetPageLabel = document.getElementById("sheet-page-label");
   const printBundle = document.getElementById("print-bundle");
   const workspace = document.querySelector(".workspace");
+  const copyLinkBtn = document.getElementById("copy-link-btn");
+  const shareFab = document.getElementById("share-fab");
+  const shareFabBtn = document.getElementById("share-fab-btn");
+  const sharePopover = document.getElementById("share-popover");
+  const postPrintToast = document.getElementById("post-print-toast");
+  const toastCloseBtn = document.getElementById("toast-close-btn");
+  const admarkModal = document.getElementById("admark-modal");
+  const admarkModalClose = document.getElementById("admark-modal-close");
+  const admarkModalDismiss = document.getElementById("admark-modal-dismiss");
+  const legalModal = document.getElementById("legal-modal");
+  const legalModalClose = document.getElementById("legal-modal-close");
+  const legalModalTitle = document.getElementById("legal-modal-title");
+  const legalPrivacyBody = document.getElementById("legal-privacy-body");
+  const legalTermsBody = document.getElementById("legal-terms-body");
+  const openPrivacyBtn = document.getElementById("open-privacy-btn");
+  const openTermsBtn = document.getElementById("open-terms-btn");
+  const openConsentBtn = document.getElementById("open-consent-btn");
+  const consentBanner = document.getElementById("consent-banner");
+  const consentAcceptBtn = document.getElementById("consent-accept-btn");
+  const consentDeclineBtn = document.getElementById("consent-decline-btn");
+  const CONSENT_STORAGE_KEY = "admark-consent-v1";
+  const SHARE_URL = "https://print.admarkdigitals.com";
+  const SHARE_COPY_TEXT =
+    "Free tool by Admark Digitals: print labels from Excel in 2 minutes. No login, No payment https://print.admarkdigitals.com";
+  let postPrintTimer = null;
+  let copyResetTimer = null;
 
   let textAlign = "center";
   let verticalAlign = "center";
@@ -379,10 +470,13 @@
       verticalAlign,
       logoEnabled: Boolean(logoEnabled && logoDataUrl),
       texts: textsData.map(sanitizePlainText).slice(0, MAX_STICKERS),
+      contacts: contacts.slice(0, 500),
+      sheetPage,
     };
     try {
       const payload = JSON.stringify(state);
       if (payload.length > MAX_STORAGE_CHARS) {
+        state.contacts = [];
         state.texts = state.texts.map((t) => t.slice(0, 80));
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -408,14 +502,24 @@
     });
   }
 
-  function applyTypography() {
-    const size = clampNumber(fontSize.value, 10, 48, 18);
-    fontSize.value = String(size);
+  function applyTypography({ normalizeInput = true, clearPerStickerSize = false } = {}) {
+    const raw = Number(fontSize.value);
+    const size = Number.isFinite(raw) && raw > 0 ? clampNumber(raw, 6, 72, 18) : 18;
+    if (normalizeInput) {
+      fontSize.value = String(size);
+    }
     if (!ALLOWED_FONTS.has(fontFamily.value)) {
       fontFamily.value = '"Outfit", system-ui, sans-serif';
     }
     if (!ALLOWED_ALIGN.has(textAlign)) textAlign = "center";
     if (!ALLOWED_VALIGN.has(verticalAlign)) verticalAlign = "center";
+
+    if (clearPerStickerSize) {
+      fontSizesData = texts.map(() => null);
+      texts.forEach((el) => {
+        el.style.fontSize = "";
+      });
+    }
 
     const root = document.documentElement.style;
     root.setProperty("--sticker-font", fontFamily.value);
@@ -526,8 +630,14 @@
 
   function updateSheetNav() {
     const pages = totalSheets();
+    const hasContacts = contacts.length > 0;
     const hasPages = contacts.length > stickersPerPage();
+    if (sheetBar) sheetBar.hidden = !hasContacts;
+    if (sheetBarCount) {
+      sheetBarCount.textContent = `${contacts.length} contact${contacts.length === 1 ? "" : "s"} · ${pages} sheet${pages === 1 ? "" : "s"}`;
+    }
     sheetNav.hidden = !hasPages;
+    if (clearUploadBtn) clearUploadBtn.hidden = !hasContacts;
     sheetPage = Math.min(Math.max(0, sheetPage), pages - 1);
     sheetPageLabel.textContent = `${sheetPage + 1} / ${pages}`;
     sheetPrev.disabled = sheetPage <= 0;
@@ -901,6 +1011,19 @@
     updateSheetNav();
   }
 
+  function fitSheetScale() {
+    if (!sheet) return;
+    const stage = sheet.parentElement;
+    if (!stage) return;
+    const availW = Math.max(160, stage.clientWidth - 8);
+    const rawW = sheet.offsetWidth;
+    const rawH = sheet.offsetHeight;
+    if (!rawW || !rawH) return;
+    const scale = Math.min(1, Math.max(0.2, availW / rawW));
+    sheet.style.setProperty("--sheet-scale", scale.toFixed(4));
+    sheet.style.marginBottom = scale < 1 ? `${-Math.round(rawH * (1 - scale))}px` : "0px";
+  }
+
   function applyLayout() {
     const sheetW = activeSize.sheetW;
     const sheetH = activeSize.sheetH;
@@ -926,6 +1049,7 @@
 
     const gridW = cols * stickerW + (cols - 1) * GAP_X_CM;
     const gridH = rows * stickerH + (rows - 1) * GAP_Y_CM;
+    const marginX = Math.max(SIDE_CM, roundCm((sheetW - gridW) / 2));
     const marginBottom = roundCm(sheetH - TOP_CM - gridH);
     const count = Math.min(MAX_STICKERS, cols * rows);
 
@@ -937,7 +1061,7 @@
     root.setProperty("--gap-x", `${GAP_X_CM}cm`);
     root.setProperty("--gap-y", `${GAP_Y_CM}cm`);
     root.setProperty("--margin-top", `${TOP_CM}cm`);
-    root.setProperty("--margin-x", `${SIDE_CM}cm`);
+    root.setProperty("--margin-x", `${marginX}cm`);
     root.setProperty("--margin-bottom", `${marginBottom}cm`);
     root.setProperty("--logo-w", `${LOGO_W_CM}cm`);
     root.setProperty("--logo-h", `${LOGO_H_CM}cm`);
@@ -951,7 +1075,11 @@
       "aria-label",
       `Sticker sheet preview, ${sheetW} by ${sheetH} centimeters, ${count} stickers`
     );
-    layoutMeta.textContent = `${count} precut · ${cols}×${rows}`;
+    const contactNote = contacts.length
+      ? ` · ${contacts.length} contacts = ${Math.max(1, Math.ceil(contacts.length / count))} sheet${Math.ceil(contacts.length / count) === 1 ? "" : "s"}`
+      : "";
+    layoutMeta.textContent = `${count} precut · ${cols}×${rows}${contactNote}`;
+    layoutMeta.classList.toggle("is-highlighted", !activeSize.locked);
     sizeSummary.textContent = formatSize(activeSize);
 
     if (stickers.length !== count) {
@@ -964,6 +1092,7 @@
       updateSheetNav();
     }
 
+    fitSheetScale();
     return true;
   }
 
@@ -1014,10 +1143,21 @@
     });
   }
 
+  function syncSizeInputsFromActive() {
+    sheetWInput.value = String(activeSize.sheetW);
+    sheetHInput.value = String(activeSize.sheetH);
+    stickerWInput.value = String(activeSize.stickerW);
+    stickerHInput.value = String(activeSize.stickerH);
+    if (fitSheetNote) {
+      fitSheetNote.textContent = `· on ${activeSize.sheetW}×${activeSize.sheetH} cm sheet`;
+    }
+  }
+
   function selectSize(id) {
     const size = findSize(id);
     activeSizeId = size.id;
     activeSize = { ...size };
+    syncSizeInputsFromActive();
     renderSizeList();
     applyLayout();
     writeState();
@@ -1092,7 +1232,56 @@
     closeSizePanel();
   }
 
+  function fitToPageBudget() {
+    const total = Math.max(1, Math.round(Number(fitContactsInput?.value) || contacts.length || 0));
+    const maxPages = Math.max(1, Math.round(Number(fitPagesInput?.value) || 0));
+    const sheetW = activeSize.sheetW;
+    const sheetH = activeSize.sheetH;
+    const neededPerPage = Math.ceil(total / maxPages);
+
+    if (neededPerPage > MAX_STICKERS) {
+      layoutError.hidden = false;
+      layoutError.textContent = `Fitting ${total} contacts into ${maxPages} pages needs ${neededPerPage} stickers/sheet (max ${MAX_STICKERS}). Increase pages or sheet size.`;
+      return;
+    }
+
+    const usableW = sheetW - SIDE_CM * 2;
+    const usableH = sheetH - TOP_CM;
+    let best = null;
+
+    for (let cols = 1; cols <= 12; cols += 1) {
+      const rows = Math.ceil(neededPerPage / cols);
+      if (cols * rows > MAX_STICKERS) continue;
+      const w = Math.floor(((usableW - (cols - 1) * GAP_X_CM) / cols) * 10) / 10;
+      const h = Math.floor(((usableH - (rows - 1) * GAP_Y_CM) / rows) * 10) / 10;
+      if (w < STICKER_MIN || h < STICKER_MIN) continue;
+      if (fitCount(usableW, w, GAP_X_CM) < cols || fitCount(usableH, h, GAP_Y_CM) < rows) continue;
+      const ratio = w / h;
+      const score = Math.abs(Math.log(ratio / 2.0)) + (cols * rows - neededPerPage) * 0.04;
+      if (!best || score < best.score) {
+        best = { cols, rows, w, h, score };
+      }
+    }
+
+    if (!best) {
+      layoutError.hidden = false;
+      layoutError.textContent = "Could not fit that many stickers on this sheet size. Try more pages or a larger sheet.";
+      return;
+    }
+
+    layoutError.hidden = true;
+    sheetWInput.value = String(sheetW);
+    sheetHInput.value = String(sheetH);
+    stickerWInput.value = String(best.w);
+    stickerHInput.value = String(best.h);
+    addCustomSize();
+  }
+
   function openSizePanel() {
+    syncSizeInputsFromActive();
+    if (fitContactsInput && contacts.length > 0) {
+      fitContactsInput.value = String(contacts.length);
+    }
     sizePanel.hidden = false;
     sizeToggle.setAttribute("aria-expanded", "true");
     sizeToggle.classList.add("is-open");
@@ -1192,6 +1381,19 @@
     if (Array.isArray(state.texts)) {
       textsData = state.texts.slice(0, MAX_STICKERS).map(sanitizePlainText);
     }
+    if (Array.isArray(state.contacts)) {
+      contacts = state.contacts
+        .slice(0, MAX_IMPORT_ROWS)
+        .filter((c) => c && typeof c === "object")
+        .map((c) => ({
+          name: sanitizePlainText(c.name || ""),
+          address: sanitizePlainText(c.address || ""),
+          phone: sanitizePlainText(c.phone || ""),
+        }));
+    }
+    if (Number.isFinite(Number(state.sheetPage))) {
+      sheetPage = Math.max(0, Number(state.sheetPage) | 0);
+    }
 
     sheetWInput.value = String(activeSize.sheetW);
     sheetHInput.value = String(activeSize.sheetH);
@@ -1232,21 +1434,76 @@
   });
 
   addSizeBtn.addEventListener("click", addCustomSize);
+  if (fitPagesBtn) fitPagesBtn.addEventListener("click", fitToPageBudget);
+  if (clearSizeInputsBtn) {
+    clearSizeInputsBtn.addEventListener("click", () => {
+      sheetWInput.value = "";
+      sheetHInput.value = "";
+      stickerWInput.value = "";
+      stickerHInput.value = "";
+      layoutError.hidden = true;
+      sheetWInput.focus();
+    });
+  }
+
+  let lastFontValue = fontFamily.value;
 
   fontFamily.addEventListener("change", () => {
+    if (fontFamily.value === "__upload__") {
+      fontFamily.value = lastFontValue;
+      if (fontFileInput) fontFileInput.click();
+      return;
+    }
+    lastFontValue = fontFamily.value;
     applyTypography();
     writeState();
     commitHistory();
   });
 
+  if (fontFileInput) {
+    fontFileInput.addEventListener("change", async () => {
+      const file = fontFileInput.files && fontFileInput.files[0];
+      fontFileInput.value = "";
+      if (!file) return;
+      if (file.size > 6 * 1024 * 1024) {
+        window.alert("Font file is too large (max 6 MB).");
+        return;
+      }
+      try {
+        const buffer = await file.arrayBuffer();
+        const baseName = file.name.replace(/\.[^.]+$/, "").replace(/["'\\]/g, "").trim() || "Custom Font";
+        const familyId = `CustomFont_${Date.now().toString(36)}`;
+        const face = new FontFace(familyId, buffer);
+        await face.load();
+        document.fonts.add(face);
+        const cssVal = `"${familyId}", system-ui, sans-serif`;
+        ALLOWED_FONTS.add(cssVal);
+        const opt = document.createElement("option");
+        opt.value = cssVal;
+        opt.textContent = `${baseName} (Custom)`;
+        const uploadOpt = fontFamily.querySelector('option[value="__upload__"]');
+        fontFamily.insertBefore(opt, uploadOpt);
+        fontFamily.value = cssVal;
+        lastFontValue = cssVal;
+        applyTypography();
+        writeState();
+        commitHistory();
+      } catch {
+        window.alert("Could not load that font file. Try a .ttf, .otf, .woff, or .woff2 file.");
+      }
+    });
+  }
+
   fontSize.addEventListener("change", () => {
-    applyTypography();
+    applyTypography({ normalizeInput: true, clearPerStickerSize: true });
     writeState();
     commitHistory();
   });
 
   fontSize.addEventListener("input", () => {
-    applyTypography();
+    const raw = Number(fontSize.value);
+    if (!Number.isFinite(raw) || raw < 6) return;
+    applyTypography({ normalizeInput: false, clearPerStickerSize: true });
     writeState();
     scheduleHistoryCommit();
   });
@@ -1376,6 +1633,178 @@
     await fillCurrentSheet();
   }
 
+  function openAdmarkModal() {
+    if (!admarkModal) return;
+    admarkModal.classList.remove("is-hidden");
+    admarkModal.removeAttribute("hidden");
+    admarkModal.setAttribute("aria-hidden", "false");
+  }
+
+  function schedulePostPrintToast() {
+    clearTimeout(postPrintTimer);
+    postPrintTimer = setTimeout(() => {
+      if (postPrintToast) postPrintToast.hidden = false;
+      openAdmarkModal();
+    }, 1500);
+  }
+
+  function pdfFontName() {
+    const fam = String(fontFamily.value || "").toLowerCase();
+    if (fam.includes("courier")) return "courier";
+    if (fam.includes("serif") || fam.includes("baskerville") || fam.includes("georgia")) return "times";
+    return "helvetica";
+  }
+
+  function pdfFontStyle() {
+    const bold = isPressed(fontBold);
+    const italic = isPressed(fontItalic);
+    if (bold && italic) return "bolditalic";
+    if (bold) return "bold";
+    if (italic) return "italic";
+    return "normal";
+  }
+
+  async function downloadPdf() {
+    if (!applyLayout()) return;
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      window.alert("PDF generator failed to load. Please refresh the page.");
+      return;
+    }
+    writeState();
+    syncTextsFromDom();
+
+    const { jsPDF } = window.jspdf;
+    const sheetW = activeSize.sheetW;
+    const sheetH = activeSize.sheetH;
+    const stickerW = activeSize.stickerW;
+    const stickerH = activeSize.stickerH;
+    const usableW = sheetW - SIDE_CM * 2;
+    const usableH = sheetH - TOP_CM;
+    const cols = fitCount(usableW, stickerW, GAP_X_CM);
+    const rows = fitCount(usableH, stickerH, GAP_Y_CM);
+    const gridW = cols * stickerW + (cols - 1) * GAP_X_CM;
+    const marginX = Math.max(SIDE_CM, roundCm((sheetW - gridW) / 2));
+    const perPage = Math.min(MAX_STICKERS, cols * rows);
+    const pages = totalSheets();
+    const showLogo = Boolean(logoEnabled && logoDataUrl);
+    const logoFormat = logoDataUrl.startsWith("data:image/jpeg") ? "JPEG" : "PNG";
+    const baseFontPt = clampNumber(fontSize.value, 10, 48, 18);
+    const fontName = pdfFontName();
+    const fontStyle = pdfFontStyle();
+
+    setProgress(0, "Building PDF…", "Generating PDF");
+    await yieldFrame();
+
+    try {
+      const doc = new jsPDF({
+        orientation: sheetW > sheetH ? "landscape" : "portrait",
+        unit: "cm",
+        format: [sheetW, sheetH],
+        compress: true,
+      });
+
+      for (let page = 0; page < pages; page += 1) {
+        if (page > 0) {
+          doc.addPage([sheetW, sheetH], sheetW > sheetH ? "landscape" : "portrait");
+        }
+
+        const pageTexts =
+          contacts.length > 0
+            ? Array.from({ length: perPage }, (_, i) => {
+                const c = contacts[page * perPage + i];
+                return c ? formatContact(c) : "";
+              })
+            : textsData.slice(0, perPage);
+
+        for (let i = 0; i < perPage; i += 1) {
+          const row = Math.floor(i / cols);
+          const col = i % cols;
+          const x = marginX + col * (stickerW + GAP_X_CM);
+          const y = TOP_CM + row * (stickerH + GAP_Y_CM);
+
+          if (showLogo) {
+            try {
+              doc.addImage(
+                logoDataUrl,
+                logoFormat,
+                x + stickerW - 0.25 - LOGO_W_CM,
+                y + 0.25,
+                LOGO_W_CM,
+                LOGO_H_CM,
+                "sticker-logo",
+                "FAST"
+              );
+            } catch {
+              /* skip logo if image format cannot be embedded */
+            }
+          }
+
+          const rawText = sanitizePlainText(pageTexts[i] || "").trim();
+          if (!rawText) continue;
+
+          const padX = 0.45;
+          const padTop = showLogo ? 0.25 + LOGO_H_CM + 0.2 : 0.35;
+          const padBottom = 0.35;
+          const availW = Math.max(0.5, stickerW - padX * 2);
+          const availH = Math.max(0.5, stickerH - padTop - padBottom);
+
+          let pt = contacts.length > 0 ? Math.min(baseFontPt, IMPORT_FONT_START) : baseFontPt;
+          let lines = [];
+          let lineH = 0;
+          doc.setFont(fontName, fontStyle);
+          doc.setTextColor(26, 28, 30);
+
+          while (pt >= IMPORT_FONT_MIN) {
+            doc.setFontSize(pt);
+            lineH = (pt * 1.25 * 2.54) / 72;
+            lines = doc.splitTextToSize(rawText, availW);
+            if (lines.length * lineH <= availH + 0.02) break;
+            pt -= 1;
+          }
+
+          const totalH = lines.length * lineH;
+          let startY = y + padTop + lineH * 0.78;
+          if (verticalAlign === "center") {
+            startY = y + padTop + Math.max(0, (availH - totalH) / 2) + lineH * 0.78;
+          } else if (verticalAlign === "flex-end") {
+            startY = y + padTop + Math.max(0, availH - totalH) + lineH * 0.78;
+          }
+
+          let textX = x + padX;
+          let alignOpt = "left";
+          if (textAlign === "center") {
+            textX = x + stickerW / 2;
+            alignOpt = "center";
+          } else if (textAlign === "right") {
+            textX = x + stickerW - padX;
+            alignOpt = "right";
+          }
+
+          lines.forEach((line, idx) => {
+            const ly = startY + idx * lineH;
+            if (ly <= y + stickerH - padBottom + 0.05) {
+              doc.text(line, textX, ly, { align: alignOpt, maxWidth: availW });
+            }
+          });
+        }
+
+        setProgress(((page + 1) / pages) * 100, `Building page ${page + 1} / ${pages}`, "Generating PDF");
+        await yieldFrame();
+      }
+
+      doc.save("sticker-sheets.pdf");
+      schedulePostPrintToast();
+    } catch (error) {
+      window.alert(error?.message || "Could not generate PDF.");
+    } finally {
+      hideProgress();
+    }
+  }
+
+  if (downloadPdfBtn) {
+    downloadPdfBtn.addEventListener("click", downloadPdf);
+  }
+
   printBtn.addEventListener("click", async () => {
     if (!applyLayout()) return;
     writeState();
@@ -1387,6 +1816,7 @@
         await buildPrintBundle();
         hideProgress();
         window.print();
+        schedulePostPrintToast();
       } finally {
         printBundle.replaceChildren();
         printBundle.hidden = true;
@@ -1396,11 +1826,12 @@
       return;
     }
     window.print();
+    schedulePostPrintToast();
   });
 
-  clearAll.addEventListener("click", () => {
+  function clearAllContacts({ askConfirm = true } = {}) {
     const hasContent = texts.some((el) => el.value.trim()) || contacts.length;
-    if (hasContent && !window.confirm("Clear text from all stickers?")) return;
+    if (askConfirm && hasContent && !window.confirm("Clear text and uploaded contacts from all stickers?")) return;
     contacts = [];
     sheetPage = 0;
     fontSizesData = texts.map(() => null);
@@ -1413,7 +1844,16 @@
     updateLogoControls();
     writeState();
     commitHistory();
-  });
+  }
+
+  clearAll.addEventListener("click", () => clearAllContacts({ askConfirm: true }));
+
+  if (clearUploadBtn) {
+    clearUploadBtn.addEventListener("click", () => {
+      clearAllContacts({ askConfirm: false });
+      closeDataPanel();
+    });
+  }
 
   function csvEscape(value) {
     const text = String(value ?? "");
@@ -1446,6 +1886,7 @@
   }
 
   importBtn.addEventListener("click", () => importFileInput.click());
+  if (quickImportBtn) quickImportBtn.addEventListener("click", () => importFileInput.click());
   exportFormatBtn.addEventListener("click", downloadImportTemplate);
 
   importFileInput.addEventListener("change", async () => {
@@ -1470,6 +1911,7 @@
       await loadContacts(list);
       setProgress(100, `Done — ${list.length} contacts, ${totalSheets()} sheets`);
       await yieldFrame();
+      openAdmarkModal();
     } catch (error) {
       window.alert(error?.message || "Could not import that file.");
     } finally {
@@ -1497,6 +1939,14 @@
       if (!sizePanel.hidden) {
         closeSizePanel();
         sizeToggle.focus();
+        return;
+      }
+      if (legalModal && !legalModal.classList.contains("is-hidden")) {
+        closeLegalModal();
+        return;
+      }
+      if (admarkModal && !admarkModal.classList.contains("is-hidden")) {
+        closeAdmarkModal();
         return;
       }
       if (!guide.classList.contains("is-hidden")) hideGuide();
@@ -1527,8 +1977,153 @@
   applyLayout();
   syncLogoOnStickers();
   seedHistory();
+  fitSheetScale();
+
+  window.addEventListener("resize", fitSheetScale);
+  if (typeof ResizeObserver !== "undefined" && sheet && sheet.parentElement) {
+    new ResizeObserver(fitSheetScale).observe(sheet.parentElement);
+  }
 
   if (!guide.classList.contains("is-hidden")) {
     guideDismiss.focus();
   }
+
+  if (shareFabBtn && sharePopover) {
+    shareFabBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = sharePopover.hidden;
+      sharePopover.hidden = !willOpen;
+      shareFabBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+
+    document.addEventListener("pointerdown", (event) => {
+      if (!sharePopover.hidden && shareFab && !shareFab.contains(event.target)) {
+        sharePopover.hidden = true;
+        shareFabBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(SHARE_COPY_TEXT);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = SHARE_COPY_TEXT;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+        }
+        copyLinkBtn.textContent = "Copied! ✓";
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          copyLinkBtn.textContent = "Copy Link";
+        }, 2200);
+      } catch {
+        window.prompt("Copy this message:", SHARE_COPY_TEXT);
+      }
+    });
+  }
+
+  function closeAdmarkModal() {
+    if (!admarkModal) return;
+    admarkModal.classList.add("is-hidden");
+    admarkModal.setAttribute("hidden", "");
+    admarkModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (admarkModalClose) admarkModalClose.addEventListener("click", closeAdmarkModal);
+  if (admarkModalDismiss) admarkModalDismiss.addEventListener("click", closeAdmarkModal);
+  if (admarkModal) {
+    admarkModal.addEventListener("pointerdown", (event) => {
+      if (event.target === admarkModal) closeAdmarkModal();
+    });
+  }
+
+  function readConsent() {
+    try {
+      const val = localStorage.getItem(CONSENT_STORAGE_KEY);
+      return val === "granted" || val === "denied" ? val : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function applyConsent(choice) {
+    window.admarkConsent = choice;
+    try {
+      localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+    } catch {
+      /* ignore */
+    }
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        analytics_storage: choice,
+        ad_storage: choice,
+        ad_user_data: choice,
+        ad_personalization: choice,
+      });
+    }
+    window.dispatchEvent(new CustomEvent("admark:consent", { detail: { consent: choice } }));
+    if (consentBanner) consentBanner.hidden = true;
+  }
+
+  const savedConsent = readConsent();
+  window.admarkConsent = savedConsent;
+  if (consentBanner && !savedConsent) {
+    consentBanner.hidden = false;
+  }
+  if (consentAcceptBtn) consentAcceptBtn.addEventListener("click", () => applyConsent("granted"));
+  if (consentDeclineBtn) consentDeclineBtn.addEventListener("click", () => applyConsent("denied"));
+  if (openConsentBtn && consentBanner) {
+    openConsentBtn.addEventListener("click", () => {
+      consentBanner.hidden = false;
+    });
+  }
+
+  function openLegalModal(tab) {
+    if (!legalModal) return;
+    const isTerms = tab === "terms";
+    if (legalModalTitle) legalModalTitle.textContent = isTerms ? "Terms of Use" : "Privacy Policy";
+    if (legalPrivacyBody) legalPrivacyBody.hidden = isTerms;
+    if (legalTermsBody) legalTermsBody.hidden = !isTerms;
+    legalModal.classList.remove("is-hidden");
+    legalModal.removeAttribute("hidden");
+    legalModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLegalModal() {
+    if (!legalModal) return;
+    legalModal.classList.add("is-hidden");
+    legalModal.setAttribute("hidden", "");
+    legalModal.setAttribute("aria-hidden", "true");
+  }
+
+  if (openPrivacyBtn) openPrivacyBtn.addEventListener("click", () => openLegalModal("privacy"));
+  if (openTermsBtn) openTermsBtn.addEventListener("click", () => openLegalModal("terms"));
+  if (legalModalClose) legalModalClose.addEventListener("click", closeLegalModal);
+  if (legalModal) {
+    legalModal.addEventListener("pointerdown", (event) => {
+      if (event.target === legalModal) closeLegalModal();
+    });
+  }
+
+  if (toastCloseBtn && postPrintToast) {
+    toastCloseBtn.addEventListener("click", () => {
+      clearTimeout(postPrintTimer);
+      postPrintToast.hidden = true;
+    });
+  }
+
+  document.querySelectorAll(".site-header__logo, .admark-card__logo").forEach((img) => {
+    img.addEventListener("error", () => {
+      img.dataset.hidden = "true";
+    });
+  });
 })();
